@@ -1,0 +1,48 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sentence Analysis</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>Sentence Analysis</h1>
+
+  <form id="sentenceForm">
+    <label for="sentence">Enter a sentence (must end with "."):</label><br>
+    <textarea id="sentence" rows="4" cols="40"></textarea><br><br>
+    <button type="submit">Analyze</button>
+  </form>
+
+  <div id="results">
+    <p><strong>Length:</strong> <span id="lengthResult">0</span></p>
+    <p><strong>Words:</strong> <span id="wordsResult">0</span></p>
+    <p><strong>Vowels:</strong> <span id="vowelsResult">0</span></p>
+  </div>
+
+  <script>
+    document.getElementById("sentenceForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      let sentence = document.getElementById("sentence").value.trim();
+      let length = 0, words = 1, vowels = 0;
+      const vowelsSet = "aeiouAEIOU";
+
+      for (let i = 0; i < sentence.length; i++) {
+        let c = sentence[i];
+        length++;
+        if (c === " ") words++;
+        if (vowelsSet.includes(c)) vowels++;
+      }
+
+      // remove final period
+      if (sentence.endsWith(".")) {
+        length--;
+      }
+
+      document.getElementById("lengthResult").textContent = length;
+      document.getElementById("wordsResult").textContent = words;
+      document.getElementById("vowelsResult").textContent = vowels;
+    });
+  </script>
+</body>
+</html>
